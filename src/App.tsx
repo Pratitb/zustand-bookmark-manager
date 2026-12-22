@@ -1,11 +1,56 @@
+import { useEffect, useState } from 'react'
 import './App.css'
+import Header from './components/Header'
+import Search from './components/Search'
+import { useBookmarkStore } from './store/bookmarkStore'
+import Card from './components/Card'
+import Dropdown from './components/Dropdown'
+import type { DropdownOpt } from './utils/types'
 
 const App = () => {
 
-  return (
-    <>
+  const categories: DropdownOpt[] = [
+    { label: 'Development', value: 'development' },
+    { label: 'Design', value: 'design' },
+    { label: 'Productivity', value: 'productivity' },
+    { label: 'Learning', value: 'learning' },
+    { label: 'Entertainment', value: 'entertainment' }
+  ]
 
-    </>
+  const fetchBookmarks = useBookmarkStore(state => state.fetchBookmarks)
+  const bookmarks = useBookmarkStore(state => state.bookmarks)
+
+  // STATES ******************
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
+  const [options, setOptions] = useState(false)
+
+  // HOOKS ************
+  useEffect(() => {
+    fetchBookmarks()
+  }, [fetchBookmarks])
+
+  // FUNCTIONS ******************
+  const handleSearch = (search: React.ChangeEvent<HTMLInputElement>) => {
+    setQuery(search.target.value)
+  }
+  const handleOptions = () => {
+    setOptions(!options)
+  }
+
+  return (
+    <main>
+      <div className='container'>
+        <Header />
+        <div className='flex gap-4 mt-4'>
+          <Search getActionFn={handleSearch} getValue={query} />
+          <Dropdown opts={categories} selectedcategory={category} getSelectedClick={handleOptions} getOptionsVisible={options} />
+        </div>
+        <div className='flex flex-col gap-4 mt-4'>
+          {bookmarks.map(b => <Card key={b.id} bookmark={b} />)}
+        </div>
+      </div>
+    </main>
   )
 }
 

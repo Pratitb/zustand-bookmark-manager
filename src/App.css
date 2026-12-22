@@ -1,2 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@theme {
+    --shadow-card: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+@layer base {
+    * {
+        transition: all 0.3s;
+    }
+}
+
+@layer components {
+    .button {
+        @apply bg-gray-100 rounded-full p-2 hover:bg-gray-300 hover:text-gray-600 cursor-pointer
+    }
+}
+
+@layer utilities {
+    .container {
+        width: 100%;
+        max-width: 1206px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+}
