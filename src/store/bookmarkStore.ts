@@ -5,9 +5,13 @@ interface BookmarkStoreStates {
     bookmarks: BookmarkKeys[]
     isLoading: boolean
     error: string
+    fetchBookmarks: () => void
+    addBookmark: (bookmark: BookmarkKeys) => void
+    deleteBookmark: (id: string) => void
+    updateBookmark: (bookmark: BookmarkKeys) => void
 }
 
-export const bookmarkStore = create<BookmarkStoreStates>()((set) => ({
+export const useBookmarkStore = create<BookmarkStoreStates>()((set) => ({
     bookmarks: [],
     isLoading: false,
     error: '',
@@ -15,7 +19,7 @@ export const bookmarkStore = create<BookmarkStoreStates>()((set) => ({
     fetchBookmarks: async () => {
         try {
             set({ isLoading: true, error: '' })
-            const pickBookmarks = await fetch('https://localhost:3001/')
+            const pickBookmarks = await fetch('http://localhost:3001/bookmarks')
             if (!pickBookmarks.ok) throw new Error('fetch failed')
 
             const data = await pickBookmarks.json()
@@ -37,7 +41,7 @@ export const bookmarkStore = create<BookmarkStoreStates>()((set) => ({
     addBookmark: async (bookmark: BookmarkKeys) => {
         try {
             set({ isLoading: true, error: '' })
-            const pickBookmarks = await fetch('http://localhost:3001/bookmarks/', { method: 'POST', headers: { "Content-Type": "application/json" }, body: JSON.stringify(bookmark) })
+            const pickBookmarks = await fetch('http://localhost:3001/bookmarks', { method: 'POST', headers: { "Content-Type": "application/json" }, body: JSON.stringify(bookmark) })
             if (!pickBookmarks.ok) throw new Error('fetch failed')
 
             const data = await pickBookmarks.json()

@@ -6,3 +6,8 @@ export interface BookmarkKeys {
     category: string
     createdAt: string
 }
+
+export interface DropdownOpt {
+    label: string
+    value: string
+}
