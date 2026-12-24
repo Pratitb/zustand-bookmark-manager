@@ -24,4 +24,12 @@
         padding: 20px;
         margin: 0 auto;
     }
+
+    .inputLabel {
+        @apply capitalize text-gray-700 text-sm w-20
+    }
+
+    .input {
+        @apply border border-gray-500 rounded-lg focus:outline-none px-2 py-1 flex-1 w-full
+    }
 }

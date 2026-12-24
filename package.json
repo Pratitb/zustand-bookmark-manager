@@ -11,11 +11,14 @@
     "server": "json-server db.json --port 3001"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.26",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
