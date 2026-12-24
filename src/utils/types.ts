@@ -1,5 +1,5 @@
 export interface BookmarkKeys {
-    id: number
+    id: string
     title: string
     description: string
     url: string

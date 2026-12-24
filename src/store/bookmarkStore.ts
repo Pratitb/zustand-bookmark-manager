@@ -66,7 +66,7 @@ export const useBookmarkStore = create<BookmarkStoreStates>()((set) => ({
             const pickBookmark = await fetch(`http://localhost:3001/bookmarks/${bookmarkId}`, { method: 'DELETE' })
             if (!pickBookmark.ok) throw new Error('delete failed')
 
-            set((state) => ({ bookmarks: state.bookmarks.filter(b => b.id !== +bookmarkId) }))
+            set((state) => ({ bookmarks: state.bookmarks.filter(b => b.id !== bookmarkId) }))
         }
         catch (error) {
             console.log(error)
