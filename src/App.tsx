@@ -6,6 +6,9 @@ import { useBookmarkStore } from './store/bookmarkStore'
 import Card from './components/Card'
 import Dropdown from './components/Dropdown'
 import type { DropdownOpt } from './utils/types'
+import { Plus } from 'lucide-react'
+import Overlay from './components/Overlay'
+import AddBookmark from './components/AddBookmark'
 
 const App = () => {
 
@@ -71,6 +74,10 @@ const App = () => {
         <div className='flex flex-col gap-4 mt-4'>
           {filterBookmarks().map(b => <Card key={b.id} bookmark={b} />)}
         </div>
+        {/* <Overlay>
+          <AddBookmark />
+        </Overlay> */}
+        <button className='bg-gray-900 rounded-lg fixed bottom-5 right-5 p-3 cursor-pointer'><Plus size={20} color='#d3d5d9' /></button>
       </div>
     </main>
   )
