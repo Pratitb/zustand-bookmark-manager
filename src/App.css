@@ -21,7 +21,15 @@
     }
 
     .addBtn {
-        @apply bg-gray-200 hover:bg-gray-400 rounded-lg fixed top-4 right-5 p-2 cursor-pointer
+        @apply bg-gray-200 hover:bg-gray-400 rounded-lg p-2 cursor-pointer
+    }
+
+    .inputLabel {
+        @apply capitalize text-gray-700 text-sm w-32
+    }
+
+    .input {
+        @apply w-full border border-gray-500 rounded-lg focus:outline-none px-2 py-1 flex-1
     }
 }
 
@@ -31,13 +39,5 @@
         max-width: 1206px;
         padding: 20px;
         margin: 0 auto;
-    }
-
-    .inputLabel {
-        @apply capitalize text-gray-700 text-sm w-20
-    }
-
-    .input {
-        @apply border border-gray-500 rounded-lg focus:outline-none px-2 py-1 flex-1 w-full
     }
 }

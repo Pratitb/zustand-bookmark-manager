@@ -1,8 +1,15 @@
+import { Plus } from "lucide-react"
 
-const Header = () => {
+interface HeaderProps {
+    getOverlay: () => void
+}
+
+const Header = ({ getOverlay }: HeaderProps) => {
     return (
-        <div>
+        <div className="flex justify-between items-center">
             <p className="text-xl capitalize font-semibold">bookmark manager</p>
+            <button className='addBtn' onClick={getOverlay}><Plus size={20} color='#474747' /></button>
+
         </div>
     )
 }
