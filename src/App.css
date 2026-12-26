@@ -21,7 +21,7 @@
     }
 
     .addBtn {
-        @apply bg-gray-900 rounded-lg fixed bottom-5 right-5 p-3 cursor-pointer
+        @apply bg-gray-200 hover:bg-gray-400 rounded-lg fixed top-4 right-5 p-2 cursor-pointer
     }
 }
 
