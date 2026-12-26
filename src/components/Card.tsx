@@ -22,7 +22,8 @@ const Card = ({ bookmark, getNavigate, getCopy, getDelete }: CardProps) => {
                 {/* title and description */}
                 <div className="flex-1">
                     <p className="font-semibold text-base leading-5 capitalize">{bookmark.title}</p>
-                    <p className="text-gray-400 text-xs mt-1">{bookmark.description}</p>
+                    <p className="text-gray-500 text-xs mt-1">{bookmark.description}</p>
+                    <p className="bg-gray-200/60 rounded-2xl text-xs text-gray-400 w-fit px-4 py-1.25 mt-2 capitalize">{bookmark.category}</p>
                 </div>
                 {/* buttons */}
                 <div className=" flex gap-2 text-gray-400 mt-2">

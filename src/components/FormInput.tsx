@@ -13,7 +13,7 @@ const FormInput = ({ error, getRegister, inputId, inputLabel, inputType }: FormI
     return (
         <div className="flex gap-2">
             <label htmlFor={inputId} className="inputLabel">{inputLabel}</label>
-            <div>
+            <div className="w-full">
                 <input type={inputType} id={inputId} autoComplete="off" className="input" {...getRegister(inputLabel)} />
                 {error && <p className="text-red-600 text-xs">{error}</p>}
             </div>
