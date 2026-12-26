@@ -6,7 +6,7 @@ import { useBookmarkStore } from './store/bookmarkStore'
 import Card from './components/Card'
 import Dropdown from './components/Dropdown'
 import type { DropdownOpt } from './utils/types'
-import { CircleCheck, Link, Plus } from 'lucide-react'
+import { CircleCheck, Link } from 'lucide-react'
 import Overlay from './components/Overlay'
 import AddBookmark from './components/AddBookmark'
 
@@ -100,7 +100,7 @@ const App = () => {
   return (
     <main>
       <div className='container'>
-        <Header />
+        <Header getOverlay={openOverlay} />
 
         {/* *********** SEARCH & FILTER ******************** */}
         <div className='flex gap-4 mt-4'>
@@ -125,13 +125,10 @@ const App = () => {
           <AddBookmark getSuccess={handleSuccess} getOverlay={openOverlay} />
         </Overlay>}
 
-        {/* ************** ADD BUTTON ****************** */}
-        <button className='addBtn' onClick={openOverlay}><Plus size={20} color='#474747' /></button>
-
         {/* *************** SUCCESS MESSAGE ***************** */}
         {success && <div className='fixed top-25 left-[50%] translate-[-50%] z-20 shadow-xl flex items-center gap-3 text-sm text-green-700 bg-green-100 rounded-lg w-fit whitespace-nowrap pr-4 pl-3 py-2'>
           <CircleCheck />
-          <p className='capitalize'>bookmark saved and added successfully</p>
+          <p className='capitalize'>bookmark added successfully</p>
         </div>}
 
         {/* ************* LINK COPIED MESSAGE **************** */}

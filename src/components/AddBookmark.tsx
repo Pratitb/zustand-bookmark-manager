@@ -57,7 +57,7 @@ const AddBookmark = ({ getSuccess, getOverlay }: AddProps) => {
     }
 
     return (
-        <div className="bg-white w-full rounded-lg p-6">
+        <div className="bg-white w-full rounded-lg p-6 max-w-100">
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
                 {/* title and close */}
                 <div className="flex items-center justify-between">
