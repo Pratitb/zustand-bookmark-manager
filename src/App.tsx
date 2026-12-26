@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import Header from './components/Header'
 import Search from './components/Search'
@@ -21,8 +21,8 @@ const App = () => {
     { label: 'Entertainment', value: 'entertainment' }
   ]
 
-  const fetchBookmarks = useBookmarkStore(state => state.fetchBookmarks)
   const bookmarks = useBookmarkStore(state => state.bookmarks)
+  const deleteBookmark = useBookmarkStore(state => state.deleteBookmark)
 
   // STATES ******************
   const [query, setQuery] = useState('')
@@ -33,9 +33,7 @@ const App = () => {
   const [copied, setCopied] = useState(false)
 
   // HOOKS ************
-  useEffect(() => {
-    fetchBookmarks()
-  }, [fetchBookmarks])
+
 
   // FUNCTIONS ******************
   const handleSearch = (search: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,6 +88,7 @@ const App = () => {
   const navigateToPage = (u: string) => {
     window.open(u, "_blank")
   }
+
   const handleCopy = async (u: string) => {
     await navigator.clipboard.writeText(u)
     setCopied(true)
@@ -102,7 +101,8 @@ const App = () => {
     <main>
       <div className='container'>
         <Header />
-        {/* ****************************************** */}
+
+        {/* *********** SEARCH & FILTER ******************** */}
         <div className='flex gap-4 mt-4'>
           <Search getActionFn={handleSearch} getValue={query} />
           <Dropdown opts={categories} selectedcategory={category}
@@ -111,21 +111,30 @@ const App = () => {
             getOptionClick={handleOption}
           />
         </div>
-        {/* ****************************************** */}
+
+        {/* ************* BOOKMARKS ****************** */}
         <div className='flex flex-col md:flex-row md:flex-wrap gap-4 mt-4 max-h-[80vh] overflow-y-auto'>
-          {filterBookmarks().map(b => <Card key={b.id} bookmark={b} getNavigate={navigateToPage} getCopy={handleCopy} />)}
+          {filterBookmarks().length > 0 ?
+            (filterBookmarks().map(b =>
+              <Card key={b.id} bookmark={b} getNavigate={navigateToPage} getCopy={handleCopy} getDelete={deleteBookmark} />)) :
+            <p className='text-gray-400 text-sm'>No bookmarks found. Please add one.</p>}
         </div>
-        {/* ****************************************** */}
+
+        {/* ************** ADD BOOKMARK OVERLAY ****************** */}
         {overlay && <Overlay getAction={handleOverlay}>
           <AddBookmark getSuccess={handleSuccess} getOverlay={openOverlay} />
         </Overlay>}
-        {/* ****************************************** */}
-        <button className='addBtn' onClick={openOverlay}><Plus size={20} color='#d3d5d9' /></button>
-        {success && <div className='fixed bottom-20 shadow-xl flex items-center gap-3 text-sm text-green-700 bg-green-100 rounded-lg pr-4 pl-3 py-2'>
+
+        {/* ************** ADD BUTTON ****************** */}
+        <button className='addBtn' onClick={openOverlay}><Plus size={20} color='#474747' /></button>
+
+        {/* *************** SUCCESS MESSAGE ***************** */}
+        {success && <div className='fixed top-25 left-[50%] translate-[-50%] z-20 shadow-xl flex items-center gap-3 text-sm text-green-700 bg-green-100 rounded-lg w-fit whitespace-nowrap pr-4 pl-3 py-2'>
           <CircleCheck />
           <p className='capitalize'>bookmark saved and added successfully</p>
         </div>}
-        {/* ****************************************** */}
+
+        {/* ************* LINK COPIED MESSAGE **************** */}
         {copied && <div className='fixed top-25 left-[50%] translate-[-50%] z-20 shadow-xl flex items-center gap-3 text-sm text-green-700 bg-green-100 rounded-lg pr-4 pl-3 py-2'>
           <Link />
           <p className='capitalize'>link copied</p>
