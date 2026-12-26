@@ -6,6 +6,12 @@ import { useBookmarkStore } from "../store/bookmarkStore"
 import Dropdown from "./Dropdown"
 import type { DropdownOpt } from "../utils/types"
 import { useState } from "react"
+// import { X } from "lucide-react"
+
+interface AddProps {
+    getSuccess: () => void
+    getOverlay: () => void
+}
 
 const categories: DropdownOpt[] = [
     { label: 'Development', value: 'development' },
@@ -24,7 +30,7 @@ const addBookmarkSchema = z.object({
 export type FormData = z.infer<typeof addBookmarkSchema>
 
 // *********************************
-const AddBookmark = () => {
+const AddBookmark = ({ getSuccess, getOverlay }: AddProps) => {
     const [options, setOptions] = useState(false)
 
     const addBookmark = useBookmarkStore(state => state.addBookmark)
@@ -34,22 +40,15 @@ const AddBookmark = () => {
             title: '',
             description: '',
             url: '',
-            category: 'all'
+            category: 'development'
         }
     })
 
     const onSubmit = (data: FormData) => {
-        console.log(data, 'data')
-        const finalBookmark = {
-            ...data,
-            id: crypto.randomUUID(),
-            createdAt: new Date().toLocaleDateString("en-IN", {
-                day: "2-digit",
-                month: "short",
-                year: "2-digit"
-            })
-        }
+        const finalBookmark = { ...data, id: crypto.randomUUID(), createdAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" }) }
+        getOverlay()
         addBookmark(finalBookmark)
+        getSuccess()
         reset()
     }
 
@@ -58,13 +57,15 @@ const AddBookmark = () => {
     }
 
     return (
-        <div className="bg-gray-300 w-full rounded-lg p-6">
-            <form onSubmit={handleSubmit(
-                onSubmit,
-                (errors) => console.log("VALIDATION ERRORS:", errors)
-            )} className="flex flex-col gap-4">
-                <p className="capitalize font-semibold text-xl">add a new bookmark</p>
-                <div className="flex flex-col gap-4">
+        <div className="bg-white w-full rounded-lg p-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+                {/* title and close */}
+                <div className="flex items-center justify-between">
+                    <p className="capitalize font-semibold text-xl">add a new bookmark</p>
+                    {/* <X size={24} color="#6a7282" onClick={getOverlay} className="border border-gray-500 rounded-lg p-1" /> */}
+                </div>
+                {/* inputs */}
+                <div className="flex flex-col gap-4 mt-4">
                     <FormInput inputId="add-title" inputLabel="title" inputType="text" getRegister={register} error={errors.title?.message} />
                     <FormInput inputId="add-desc" inputLabel="description" inputType="text" getRegister={register} error={errors.description?.message} />
                     <FormInput inputId="add-url" inputLabel="url" inputType="url" getRegister={register} error={errors.url?.message} />
@@ -83,7 +84,8 @@ const AddBookmark = () => {
                     }}>
                     </Controller>
                 </div>
-                <button type="submit" className="bg-gray-900 rounded-lg text-gray-400 py-2 mt-4 cursor-pointer">add bookmark</button>
+                {/* add button */}
+                <button type="submit" className="bg-gray-900 rounded-lg text-gray-200 py-2 mt-4 cursor-pointer">add bookmark</button>
             </form>
         </div>
     )
